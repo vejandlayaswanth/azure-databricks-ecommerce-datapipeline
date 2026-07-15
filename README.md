@@ -18,6 +18,32 @@ An end-to-end **Azure Data Engineering pipeline** that ingests raw e-commerce da
 
 ![Medallion Flow](azure-data-pipeline/architecture.png)
 
+### Pipeline Flow
+
+```mermaid
+flowchart LR
+    A["🌐 E-Com Data<br/>(data.world)"] --> B["🏭 Azure Data Factory<br/>Copy Pipeline"]
+    B --> C["📦 ADLS Gen2<br/>Landing Zone (Parquet)"]
+    C --> D["🥉 Bronze<br/>Raw Delta Tables"]
+    D --> E["🥈 Silver<br/>Clean · Normalize · Enrich"]
+    E --> F["🥇 Gold<br/>ecom_one_big_table"]
+    F --> G["📊 Power BI / Synapse<br/>(Optional)"]
+
+    subgraph Databricks["⚡ Azure Databricks + PySpark + Delta Lake"]
+        D
+        E
+        F
+    end
+
+    style A fill:#e8eaf6,stroke:#3f51b5,color:#1a237e
+    style B fill:#e3f2fd,stroke:#1976d2,color:#0d47a1
+    style C fill:#e3f2fd,stroke:#1976d2,color:#0d47a1
+    style D fill:#efebe9,stroke:#8d6e63,color:#4e342e
+    style E fill:#f5f5f5,stroke:#9e9e9e,color:#424242
+    style F fill:#fff8e1,stroke:#ffa000,color:#e65100
+    style G fill:#fffde7,stroke:#fbc02d,color:#f57f17
+```
+
 | Stage | Service | Purpose |
 |---|---|---|
 | **Ingest** | Azure Data Factory | Copies source datasets (users, buyers, sellers, countries) from data.world into the ADLS landing zone |
