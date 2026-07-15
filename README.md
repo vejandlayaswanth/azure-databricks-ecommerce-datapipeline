@@ -12,11 +12,11 @@ An end-to-end **Azure Data Engineering pipeline** that ingests raw e-commerce da
 
 ## 📐 Architecture
 
-![Full Architecture](full_architecture.png)
+![Full Architecture](azure-data-pipeline/full_architecture.png)
 
 **Flow:** `E-Com Data (data.world)` → `Azure Data Factory` → `ADLS Gen2 (Landing Zone)` → `Azure Databricks (Bronze → Silver → Gold)` → `Delta Lake on ADLS` → *(Optional: Azure Synapse Analytics + Power BI / Tableau / Looker Studio)*
 
-![Medallion Flow](architecture.png)
+![Medallion Flow](azure-data-pipeline/architecture.png)
 
 | Stage | Service | Purpose |
 |---|---|---|
@@ -75,13 +75,15 @@ countries-data/                bronze/countries          silver/countries
 ## 📂 Repository Structure
 
 ```
-├── architecture.png          # Ingest / Process / Store view
-├── full_architecture.png     # Full architecture incl. Serve layer
-├── bronze-layer.py           # Raw Parquet → Bronze Delta tables
-├── sliver_layer.py           # Bronze → Silver (clean, normalize, enrich)
-├── gold_layer.py             # Silver → Gold (joined one-big-table)
-├── chunk.ipynb               # Splits the large users dataset into CSV chunks for ADF ingestion
-└── README.md
+azure-databricks-ecommerce-datapipeline/
+└── azure-data-pipeline/
+    ├── data/                     # Source dataset files / chunks
+    ├── architecture.png          # Ingest / Process / Store view
+    ├── full_architecture.png     # Full architecture incl. Serve layer
+    ├── bronze-layer.py           # Raw Parquet → Bronze Delta tables
+    ├── sliver_layer.py           # Bronze → Silver (clean, normalize, enrich)
+    ├── gold_layer.py             # Silver → Gold (joined one-big-table)
+    └── chunk.ipynb               # Splits the users dataset into CSV chunks for ADF ingestion
 ```
 
 ---
@@ -168,5 +170,9 @@ countries-data/                bronze/countries          silver/countries
 - CI/CD for notebooks with **Databricks Asset Bundles** + GitHub Actions
 
 ---
+
+## 📬 Contact
+
+**Yaswanth Vejandla** — [GitHub](https://github.com/vejandlayaswanth)
 
 ⭐ **If you found this project helpful, please give it a star!**
